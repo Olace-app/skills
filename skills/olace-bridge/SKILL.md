@@ -1,11 +1,11 @@
 ---
 name: olace-bridge
-description: Point any OpenAI-compatible tool (Codex CLI, Continue, Cline, Aider, OpenCode, Zed, Open WebUI, the openai SDK) at the Olace Bridge so it runs on the user's own local models or on the GPU of a paired computer, privately. Use when a user wants a coding agent or chat app to use their local model, their home GPU from a laptop, or a private OpenAI-compatible endpoint without a cloud API key.
+description: Point any OpenAI-compatible or Anthropic-compatible tool (Claude Code, Codex CLI, Continue, Cline, Aider, OpenCode, Zed, Open WebUI, the openai and anthropic SDKs) at the Olace Bridge so it runs on the user's own local models or on the GPU of a paired computer, privately. Use when a user wants a coding agent or chat app to use their local model, their home GPU from a laptop, or a private OpenAI-compatible or Anthropic-compatible endpoint without a cloud API key.
 ---
 
 # Use the Olace Bridge from other tools
 
-The Olace Bridge is an OpenAI-compatible endpoint served by the Olace daemon at `http://127.0.0.1:5578/v1`. It exposes every model on this computer (Ollama, LM Studio, llama.cpp) and every model on the user's paired computers, reached over an end-to-end encrypted connection. The model id decides where inference runs: `ollama/qwen3.5:4b` runs here, `home-pc/ollama/qwen3.5:14b` runs on the paired host called "Home PC". Olace's servers never see the prompts or responses.
+The Olace Bridge is a local endpoint served by the Olace daemon. It speaks OpenAI Chat Completions and Responses at `http://127.0.0.1:5578/v1` and Anthropic Messages at `http://127.0.0.1:5578` (no `/v1` in the base URL for Anthropic SDKs and Claude Code). It exposes every model on this computer (Ollama, LM Studio, llama.cpp) and every model on the user's paired computers, reached over an end-to-end encrypted connection. The model id decides where inference runs: `ollama/qwen3.5:4b` runs here, `home-pc/ollama/qwen3.5:14b` runs on the paired host called "Home PC". Olace's servers never see the prompts or responses.
 
 Olace must be installed and, for paired models, signed in and paired. If it is not, follow the `olace-setup` skill first.
 
@@ -32,10 +32,20 @@ Ids are provider-qualified, paired hosts carry their pairing label as a prefix, 
 | --- | --- |
 | `GET /v1/models`, `GET /v1/models/{id}` | Local and paired, one list. |
 | `POST /v1/chat/completions` | Streaming and non-streaming. Tool calls where the model supports them. |
+| `POST /v1/responses` | The OpenAI Responses API, streaming and non-streaming. |
+| `POST /v1/messages` | The Anthropic Messages API. Base URL `http://127.0.0.1:5578`. |
 | `POST /v1/completions` | Legacy text completions. |
 | `POST /v1/embeddings` | Local and paired embedding models. |
 
-No `/v1/responses`, no image generation. Tools that require the Responses API need their chat-completions wire mode (Codex CLI: `wire_api = "chat"`).
+No image generation. The key is accepted as `Authorization: Bearer <key>` or `x-api-key: <key>`.
+
+## Claude Code and Codex CLI
+
+```bash
+olace bridge setup home-pc/ollama/qwen3.6:27b
+```
+
+This prints the exact Claude Code variables and Codex `config.toml` lines for that model, with its context window filled in so the agent compacts its history before the window fills. Copy them as printed and put the Bridge key where it says so. Without a model id it prints every model.
 
 ## Test
 
@@ -52,7 +62,8 @@ Set base URL `http://127.0.0.1:5578/v1`, API key to the Bridge key (or any non-e
 | Tool | Where |
 | --- | --- |
 | openai SDK (Python, JS) | `OpenAI(base_url="http://127.0.0.1:5578/v1", api_key=KEY)` |
-| Codex CLI | `~/.codex/config.toml`: a `[model_providers.olace]` with `base_url` and `wire_api = "chat"`, then `model_provider = "olace"` |
+| Claude Code | `ANTHROPIC_BASE_URL=http://127.0.0.1:5578`, `ANTHROPIC_AUTH_TOKEN=<key>`, `ANTHROPIC_MODEL=<id>`; take the full set from `olace bridge setup <id>` |
+| Codex CLI | `~/.codex/config.toml`: a `[model_providers.olace]` with `base_url` and `wire_api = "responses"`, then `model_provider = "olace"`; take the full set from `olace bridge setup <id>` |
 | Continue | `~/.continue/config.yaml`: provider `openai`, `apiBase` |
 | Cline | Settings › API Provider › OpenAI Compatible |
 | Aider | `OPENAI_API_BASE` and `OPENAI_API_KEY` environment variables, `--model openai/<id>` |
