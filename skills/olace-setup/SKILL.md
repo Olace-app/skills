@@ -14,7 +14,7 @@ Everything below runs without a terminal on stdin. Two moments need the user: re
 - Supported hosts: Linux, macOS, Windows. Any of them may be headless (SSH-only, a server, a rented cloud VM).
 - Check for an existing Ollama, LM Studio or llama.cpp installation. If the user wants a runtime installed, use the unattended setup command in step 2.
 - A GPU is not required, but a model has to fit the machine. `olace setup` picks a starter model sized to the hardware it detects.
-- Tell the user up front: an Olace account is free, local and paired AI never costs credits, and sign-in is a one-time email code with no password.
+- Tell the user up front that an Olace account is free. Running local or paired models is free too. Sign-in uses a one-time email code with no password.
 
 Docs, in agent-readable form: https://www.olace.app/docs/llms.txt (index) and https://www.olace.app/docs-md/<page>.md (any page as raw markdown). This flow is the `agents` page: https://www.olace.app/docs-md/agents.md
 
