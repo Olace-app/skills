@@ -12,7 +12,7 @@ Everything below runs without a terminal on stdin. Two moments need the user: re
 ## Before you start
 
 - Supported hosts: Linux, macOS, Windows. Any of them may be headless (SSH-only, a server, a rented cloud VM).
-- A local AI runtime: Ollama, LM Studio (or its headless `llmster`), or llama.cpp. Olace uses whichever is installed and can install one, but that step needs a terminal. If none is installed, install one yourself first (for example Ollama's own installer), then continue.
+- Check for an existing Ollama, LM Studio or llama.cpp installation. If the user wants a runtime installed, use the unattended setup command in step 2.
 - A GPU is not required, but a model has to fit the machine. `olace setup` picks a starter model sized to the hardware it detects.
 - Tell the user up front: an Olace account is free, local and paired AI never costs credits, and sign-in is a one-time email code with no password.
 
@@ -48,11 +48,11 @@ Re-running the installer is safe: an existing install is updated in place.
 olace setup < /dev/null
 ```
 
-Five steps, each skipped when already done: runtime, starter model, Python sandbox (lets models run code on this machine for data files and charts), Olace's voice (reads answers aloud on this computer and its paired devices), sign-in. With no terminal it prints what each step would do instead of asking.
+The command above checks setup in a Unix shell without a prompt. Plain `olace setup` with no interactive input lists any pending steps. Exit code 0 means setup is complete. Exit code 2 with "Some steps need a terminal to confirm" means you need to address the listed steps.
 
-- Exit `0` and "Setup complete": move on.
-- Exit `2` and "Some steps need a terminal to confirm": read which step. A runtime install needs a terminal, so install the runtime yourself and re-run. The model and sandbox steps print their own pointer.
-- A specific model instead of the starter pick: `olace pull qwen3.5:4b` (Ollama tags use `:`; LM Studio ids use `/`; `--provider ollama|lms|llamacpp` overrides). Pulling never prompts.
+- To install only the requested runtime, run `olace setup --provider llamacpp --yes`. Substitute `ollama` or `lms` for another provider. Exit code 0 from this command confirms the runtime is present. It does not install a model or sign in.
+- Run the suggested `olace pull` command for the starter model, or use the requested model identifier for the chosen runtime.
+- For optional downloads the user wants, run `olace setup --sandbox --yes` or `olace setup --voice --yes` separately. Plain `olace setup --yes` is a usage error.
 
 Sign-in is its own step below, because it needs the code from the user's email.
 
