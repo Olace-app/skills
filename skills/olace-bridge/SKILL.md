@@ -5,7 +5,7 @@ description: Point any OpenAI-compatible or Anthropic-compatible tool (Claude Co
 
 # Use the Olace Bridge from other tools
 
-The Olace Bridge is a local endpoint served by the Olace daemon. It speaks OpenAI Chat Completions and Responses at `http://127.0.0.1:5578/v1` and Anthropic Messages at `http://127.0.0.1:5578` (no `/v1` in the base URL for Anthropic SDKs and Claude Code). It exposes every model on this computer (Ollama, LM Studio, llama.cpp) and every model on the user's paired computers, reached over an end-to-end encrypted connection. The model id decides where inference runs: `ollama/qwen3.5:4b` runs here, `home-pc/ollama/qwen3.5:14b` runs on the paired host called "Home PC". Olace's servers never see the prompts or responses.
+The Olace Bridge is a local endpoint served by the Olace daemon. It speaks OpenAI Chat Completions and Responses at `http://127.0.0.1:5578/v1` and Anthropic Messages at `http://127.0.0.1:5578` (no `/v1` in the base URL for Anthropic SDKs and Claude Code). It exposes every model on this computer (Ollama, LM Studio, llama.cpp) and every model on the user's paired computers, reached over an end-to-end encrypted connection. The model id decides where inference runs: `ollama/qwen3.5:4b` runs here, `home-pc/ollama/qwen3.8:27b` runs on the paired host called "Home PC". Olace's servers never see the prompts or responses.
 
 Olace must be installed and, for paired models, signed in and paired. If it is not, follow the `olace-setup` skill first.
 
@@ -42,7 +42,7 @@ No image generation. The key is accepted as `Authorization: Bearer <key>` or `x-
 ## Claude Code and Codex CLI
 
 ```bash
-olace bridge setup home-pc/ollama/qwen3.6:27b
+olace bridge setup home-pc/ollama/qwen3.8:27b
 ```
 
 This prints the exact Claude Code variables and Codex `config.toml` lines for that model, with its context window filled in so the agent compacts its history before the window fills. Copy them as printed and put the Bridge key where it says so. Without a model id it prints every model.
@@ -72,7 +72,7 @@ Set base URL `http://127.0.0.1:5578/v1`, API key to the Bridge key (or any non-e
 | Open WebUI | Admin Settings › Connections › OpenAI |
 | Jan, Chatbox, Cherry Studio | Add provider, type "OpenAI API Compatible" |
 
-Full table with the exact keys: https://www.olace.app/docs-md/bridge.md (the `www.` host, as written: `olace.app` 308s to it and a client that does not follow redirects reads the redirect body as the page).
+Full table with the exact keys: https://www.olace.app/docs-md/bridge.md.
 
 ## Troubleshooting
 

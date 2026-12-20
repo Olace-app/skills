@@ -18,7 +18,7 @@ Everything below runs without a terminal on stdin. Two moments need the user: re
 
 Docs, in agent-readable form: https://www.olace.app/docs/llms.txt (index) and https://www.olace.app/docs-md/<page>.md (any page as raw markdown). This flow is the `agents` page: https://www.olace.app/docs-md/agents.md
 
-Fetch these on the `www.` host, as written. `olace.app` 308s to it, so a client that does not follow redirects (bare `curl -s` is one, `curl -sL` is not) reads a 15-byte "Redirecting..." body as the page.
+Fetch these on the `www.` host, as written; `olace.app` redirects there.
 
 ## Step 1: Install
 
@@ -109,7 +109,7 @@ Expected first line: `Pairing code: ABCD-1234`. Tell the user:
 - On a phone: open Olace, sign in with the same account, go to **Settings › Remote Access › Pair a computer**, and enter the code (or scan the QR in the log file).
 - On another computer with Olace installed: `olace pair claim ABCD-1234`.
 
-The command exits `0` and prints `Paired with <device name>.` when claimed. A code that expires is replaced with a fresh one in the same log; re-read the first `Pairing code:` line after "Code expired". Kill it with `pkill -f "olace pair --code"` only if the user stops.
+The command exits `0` and prints `Paired with <device name>.` when claimed. A code that expires is replaced with a fresh one in the same log; re-read the first `Pairing code:` line after "Code expired". Kill it with `pkill -f "olace pair --cod[e]"` only if the user stops.
 
 Same-account computers can also pair without a code: `olace pair` on the consuming machine lists the account's hosts, but that menu needs a terminal.
 
@@ -120,7 +120,7 @@ olace pair list --json      # pairs[] holds this computer's pairings
 olace status --json         # pairs.active > 0
 ```
 
-The free plan includes three pairings. `pairing_usage` in `pair list --json` shows used, cap, and the plan that raises it; report a full cap to the user rather than retrying.
+The free plan lets you pair three devices. `pairing_usage` in `pair list --json` shows used, cap, and the plan that raises it; report a full cap to the user rather than retrying.
 
 ## Step 5: Serve local apps (optional)
 
